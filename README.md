@@ -1,8 +1,8 @@
 
 # HDFC Retail Banking Analytics
 
-Student: YOUR NAME
-Course/Batch: YOUR COURSE
+Student: Muhammed Naveed
+Course/Batch: BCA AI and Data science
 
 ## Project Question
 
