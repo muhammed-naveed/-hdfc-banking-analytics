@@ -25,22 +25,22 @@ Python, Git, GitHub, Jupyter, and SQL. MySQL may be used in later stages.
 ## Setup (Windows PowerShell)
 
 1. Install Python 3.10 or newer and Git.
-2. Create and activate an environment from the repository root:
+2. From the repository root, create and activate an environment:
    ```powershell
    python -m venv .venv
    .venv\Scripts\Activate.ps1
    python -m pip install --upgrade pip
    pip install -r requirements.txt
    ```
-3. Start Jupyter with `jupyter notebook` and open `notebooks/00_repository_verification.ipynb`. Run all cells.
+3. Run `jupyter notebook`, open `notebooks/00_repository_verification.ipynb`, and choose **Run All**.
 
-If PowerShell blocks activation, use `.venv\Scripts\activate.bat` from Command Prompt instead. The `requirements.txt` versions reflect the environment used to prepare this repository and may require a compatible Python release.
+If PowerShell blocks activation, use `.venv\Scripts\activate.bat` from Command Prompt.
 
 ## Configuration
 Copy `.env.example` to `.env` only if a later task requires local credentials. Replace placeholders locally. `.env` is ignored by Git; never commit passwords or keys.
 
 ## Data handling
-Synthetic CSV files or databases supplied separately are not copied into this repository and must not be committed or uploaded. The day-one task requires setup verification only; do not load the supplied banking data in this notebook.
+Synthetic CSV files or databases supplied separately are not copied into this repository and must not be committed or uploaded. The day-one task requires setup verification only; do not load supplied banking data in this notebook.
 
 ## Progress
-- Day 1: repository structure, Git ignore rules, project documentation, dependencies, and setup verification notebook.
+- Day 1: repository structure, Git ignore rules, documentation, dependency specification, verification notebook, and local Git history.

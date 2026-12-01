@@ -1,10 +1,12 @@
-# Versions recorded from the available local Python environment
+# Core analytics libraries verified in the preparation environment
 pandas==3.0.2
 numpy==2.4.4
 scipy==1.17.1
 matplotlib==3.10.8
 scikit-learn==1.9.1
-SQLAlchemy==2.0.48
-PyMySQL==1.1.2
-jupyter==1.1.1
-ipykernel==7.1.0
+
+# Install when using notebook and MySQL workflows
+jupyter>=1.1,<2
+ipykernel>=6.29,<8
+SQLAlchemy>=2.0,<3
+PyMySQL>=1.1,<2
