@@ -1,4 +1,4 @@
-"""Cartoonish Pop-Bank UI theme, compact single-screen CSS, animations, and Plotly styling."""
+"""Cartoonish Pop-Bank UI theme with strict 100vh no-scroll viewport enforcement."""
 from __future__ import annotations
 
 import base64
@@ -10,7 +10,6 @@ HDFC_NAVY = "#004C8F"
 HDFC_RED = "#ED232A"
 SUNNY_GOLD = "#FFB703"
 MINT_TEAL = "#2EC4B6"
-SKY_SOFT = "#E0F2FE"
 PEACH_POP = "#FFE8E6"
 CREAM_BG = "#FFFDF7"
 INK = "#1E293B"
@@ -23,168 +22,155 @@ def svg_to_data_uri(svg_path: Path) -> str:
 
 
 def inject_cartoon_css() -> None:
-    """Inject compact, animated neo-cartoon theme tuned for a single-page viewport."""
+    """Inject animated neo-cartoon theme with strict non-scrollable 100vh viewport fit."""
     st.markdown(
         f"""
         <style>
         @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap');
 
-        /* Compact single-page viewport tuning */
-        header[data-testid="stHeader"] {{
-            background: transparent;
-            height: 2rem;
+        /* 1. Strict 100vh non-scrollable viewport enforcement */
+        html, body, .stApp,
+        [data-testid="stAppViewContainer"],
+        [data-testid="stMain"],
+        .main {{
+            height: 100vh !important;
+            max-height: 100vh !important;
+            overflow: hidden !important;
         }}
+        header[data-testid="stHeader"],
+        [data-testid="stToolbar"],
+        [data-testid="stDecoration"],
+        section[data-testid="stSidebar"],
+        [data-testid="stSidebarCollapsedControl"],
         footer {{
             display: none !important;
         }}
-        .block-container {{
-            padding-top: 0.65rem !important;
-            padding-bottom: 0.35rem !important;
-            padding-left: 1.4rem !important;
-            padding-right: 1.4rem !important;
+        .main .block-container,
+        [data-testid="stMainBlockContainer"] {{
+            height: 100vh !important;
+            max-height: 100vh !important;
+            overflow: hidden !important;
+            padding: 0.45rem 1.15rem 0.3rem 1.15rem !important;
             max-width: 100% !important;
         }}
         div[data-testid="stVerticalBlock"] {{
-            gap: 0.45rem !important;
+            gap: 0.35rem !important;
         }}
 
         /* App Canvas with subtle comic dot grid */
         .stApp {{
             background-color: {CREAM_BG};
-            background-image: radial-gradient(#CBD5E1 1.1px, transparent 1.1px);
-            background-size: 22px 22px;
+            background-image: radial-gradient(#CBD5E1 1.05px, transparent 1.05px);
+            background-size: 20px 20px;
             font-family: 'Nunito', sans-serif;
             color: {INK};
-        }}
-
-        /* Sidebar cartoon styling */
-        section[data-testid="stSidebar"] {{
-            background: linear-gradient(180deg, #EFF6FF 0%, #FFFDF7 100%);
-            border-right: 3px solid {INK};
-        }}
-        section[data-testid="stSidebar"] .block-container {{
-            padding-top: 0.8rem !important;
-        }}
-        section[data-testid="stSidebar"] .stMarkdown h1,
-        section[data-testid="stSidebar"] .stMarkdown h2,
-        section[data-testid="stSidebar"] .stMarkdown h3 {{
-            font-family: 'Fredoka', sans-serif !important;
-            color: {HDFC_NAVY};
         }}
 
         h1, h2, h3, h4, .cartoon-title {{
             font-family: 'Fredoka', sans-serif !important;
             color: {INK};
-            letter-spacing: 0.2px;
             margin: 0 !important;
         }}
 
         /* Keyframe Animations */
         @keyframes popIn {{
-            0% {{ opacity: 0; transform: translateY(10px) scale(0.98); }}
-            70% {{ opacity: 1; transform: translateY(-2px) scale(1.005); }}
+            0% {{ opacity: 0; transform: translateY(8px) scale(0.985); }}
             100% {{ opacity: 1; transform: translateY(0) scale(1); }}
         }}
-
         @keyframes floaty {{
             0%, 100% {{ transform: translateY(0px) rotate(0deg); }}
-            50% {{ transform: translateY(-4px) rotate(-1.2deg); }}
+            50% {{ transform: translateY(-3px) rotate(-1deg); }}
         }}
-
         @keyframes pulseDot {{
             0%, 100% {{ transform: scale(1); box-shadow: 0 0 0 0 rgba(237, 35, 42, 0.55); }}
-            50% {{ transform: scale(1.15); box-shadow: 0 0 0 6px rgba(237, 35, 42, 0); }}
+            50% {{ transform: scale(1.14); box-shadow: 0 0 0 5px rgba(237, 35, 42, 0); }}
         }}
-
         @keyframes stripeSlide {{
             0% {{ background-position: 0 0; }}
             100% {{ background-position: 40px 0; }}
         }}
 
-        /* Compact Hero Banner */
+        /* Compact Hero Bar */
         .hero-card {{
             background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 65%, #FEF3C7 100%);
-            border: 3px solid {INK};
-            border-radius: 18px;
-            box-shadow: 5px 5px 0px {INK};
-            padding: 8px 16px;
-            margin-bottom: 2px;
-            animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            border: 2.5px solid {INK};
+            border-radius: 16px;
+            box-shadow: 4px 4px 0px {INK};
+            padding: 6px 14px;
+            animation: popIn 0.4s ease;
             display: flex;
-            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
+            min-height: 54px;
         }}
         .hero-logo-wrap {{
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }}
         .hero-logo-float {{
             animation: floaty 3.6s ease-in-out infinite;
             display: inline-block;
         }}
-        .hero-pill-group {{
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            align-items: center;
-        }}
         .comic-pill {{
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 5px 12px;
+            gap: 5px;
+            padding: 3px 10px;
             border-radius: 999px;
             border: 2px solid {INK};
-            box-shadow: 2.5px 2.5px 0px {INK};
+            box-shadow: 2px 2px 0px {INK};
             font-weight: 800;
-            font-size: 0.78rem;
+            font-size: 0.72rem;
             background: #FFFFFF;
             color: {INK};
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
+            white-space: nowrap;
         }}
-        .comic-pill:hover {{
-            transform: translate(-1px, -1px);
-            box-shadow: 4px 4px 0px {INK};
-        }}
-        .comic-pill.alert {{
-            background: {PEACH_POP};
-            color: #991B1B;
-        }}
-        .comic-pill.navy {{
-            background: {HDFC_NAVY};
-            color: #FFFFFF;
-        }}
-        .comic-pill.gold {{
-            background: {SUNNY_GOLD};
-            color: {INK};
-        }}
+        .comic-pill.alert {{ background: {PEACH_POP}; color: #991B1B; }}
+        .comic-pill.navy {{ background: {HDFC_NAVY}; color: #FFFFFF; }}
         .pulse-dot {{
             display: inline-block;
-            width: 8px;
-            height: 8px;
+            width: 7px;
+            height: 7px;
             border-radius: 50%;
             background: {HDFC_RED};
             border: 1.5px solid {INK};
             animation: pulseDot 2s ease-in-out infinite;
         }}
 
+        /* Compact Inline Filter Selectboxes */
+        div[data-testid="stSelectbox"] label {{
+            font-size: 0.72rem !important;
+            font-weight: 800 !important;
+            color: {HDFC_NAVY} !important;
+            margin-bottom: 1px !important;
+            min-height: 0 !important;
+        }}
+        div[data-testid="stSelectbox"] > div > div {{
+            border: 2px solid {INK} !important;
+            border-radius: 12px !important;
+            box-shadow: 2.5px 2.5px 0px {INK} !important;
+            background: #FFFFFF !important;
+            min-height: 34px !important;
+            font-size: 0.82rem !important;
+            font-weight: 700 !important;
+        }}
+
         /* Compact KPI Cards */
         .kpi-card {{
             background: #FFFFFF;
             border: 2.5px solid {INK};
-            border-radius: 16px;
-            box-shadow: 4px 4px 0px {INK};
-            padding: 8px 12px;
+            border-radius: 14px;
+            box-shadow: 3.5px 3.5px 0px {INK};
+            padding: 6px 10px;
             height: 100%;
-            transition: transform 0.16s ease, box-shadow 0.16s ease;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
             animation: popIn 0.45s ease backwards;
         }}
         .kpi-card:hover {{
             transform: translate(-2px, -2px);
-            box-shadow: 6px 6px 0px {HDFC_NAVY};
+            box-shadow: 5px 5px 0px {HDFC_NAVY};
         }}
         .kpi-card.red-tint {{ background: linear-gradient(180deg, #FFF5F5 0%, #FFFFFF 100%); }}
         .kpi-card.blue-tint {{ background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 100%); }}
@@ -194,39 +180,37 @@ def inject_cartoon_css() -> None:
 
         .kpi-tag {{
             display: inline-block;
-            font-size: 0.67rem;
+            font-size: 0.63rem;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            padding: 1px 8px;
+            letter-spacing: 0.45px;
+            padding: 1px 7px;
             border-radius: 999px;
-            border: 1.8px solid {INK};
-            margin-bottom: 3px;
+            border: 1.5px solid {INK};
+            margin-bottom: 2px;
         }}
         .kpi-val {{
             font-family: 'Fredoka', sans-serif;
-            font-size: 1.48rem;
+            font-size: 1.28rem;
             font-weight: 700;
             line-height: 1.08;
             color: {INK};
-            margin: 1px 0 2px 0;
         }}
         .kpi-sub {{
-            font-size: 0.76rem;
+            font-size: 0.72rem;
             font-weight: 700;
             color: #475569;
-            line-height: 1.2;
+            line-height: 1.18;
+            margin-top: 1px;
         }}
-
-        /* Candy progress meter inside cards */
         .meter-track {{
             width: 100%;
-            height: 8px;
+            height: 6px;
             background: #E2E8F0;
-            border: 1.8px solid {INK};
+            border: 1.5px solid {INK};
             border-radius: 999px;
             overflow: hidden;
-            margin-top: 6px;
+            margin-top: 4px;
         }}
         .meter-fill {{
             height: 100%;
@@ -245,96 +229,73 @@ def inject_cartoon_css() -> None:
             animation: stripeSlide 1.4s linear infinite;
         }}
 
-        /* Cartoon Story Callout Boxes */
-        .story-box {{
-            background: #FFFFFF;
-            border: 2.5px solid {INK};
-            border-radius: 14px;
-            box-shadow: 4px 4px 0px {INK};
-            padding: 10px 14px;
-            margin: 4px 0;
-            animation: popIn 0.4s ease;
-        }}
-        .story-box.warn {{ background: #FFF1F2; }}
-        .story-box.safe {{ background: #ECFDF5; }}
-        .story-box.info {{ background: #EFF6FF; }}
-        .story-box.gold {{ background: #FFFBEB; }}
-
         /* Styled Tabs */
         .stTabs [data-baseweb="tab-list"] {{
-            gap: 10px;
+            gap: 8px;
             background: transparent;
-            padding: 2px 0 4px 0;
+            padding: 0 0 2px 0;
         }}
         .stTabs [data-baseweb="tab"] {{
             background: #FFFFFF;
-            border: 2.5px solid {INK};
-            border-radius: 14px;
-            box-shadow: 3px 3px 0px {INK};
-            padding: 6px 16px;
+            border: 2.2px solid {INK};
+            border-radius: 12px;
+            box-shadow: 2.5px 2.5px 0px {INK};
+            padding: 4px 14px;
             font-family: 'Fredoka', sans-serif;
-            font-size: 0.94rem;
+            font-size: 0.88rem;
             font-weight: 600;
             color: {INK};
-            transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
         }}
         .stTabs [data-baseweb="tab"]:hover {{
-            transform: translate(-2px, -2px);
-            box-shadow: 4px 4px 0px {INK};
+            transform: translate(-1px, -1px);
             background: #FEF3C7;
         }}
         .stTabs [aria-selected="true"] {{
             background: {HDFC_NAVY} !important;
             color: #FFFFFF !important;
-            box-shadow: 3px 3px 0px {HDFC_RED} !important;
+            box-shadow: 2.5px 2.5px 0px {HDFC_RED} !important;
         }}
 
-        /* Buttons & Download buttons */
-        .stButton > button, .stDownloadButton > button {{
+        /* Download Button */
+        .stDownloadButton > button {{
             background: {SUNNY_GOLD};
             color: {INK};
-            border: 2.5px solid {INK};
+            border: 2.2px solid {INK};
             border-radius: 12px;
             box-shadow: 3px 3px 0px {INK};
             font-family: 'Fredoka', sans-serif;
             font-weight: 600;
-            padding: 0.35rem 0.75rem;
-            transition: transform 0.12s ease, box-shadow 0.12s ease;
+            font-size: 0.82rem;
+            padding: 0.3rem 0.75rem;
+            min-height: 34px;
         }}
-        .stButton > button:hover, .stDownloadButton > button:hover {{
-            transform: translate(-2px, -2px);
-            box-shadow: 5px 5px 0px {INK};
+        .stDownloadButton > button:hover {{
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0px {INK};
             background: #FFD166;
             color: {INK};
         }}
 
-        /* Chart containers */
+        /* Chart Containers */
         div[data-testid="stPlotlyChart"] {{
             background: #FFFFFF;
             border: 2.5px solid {INK};
-            border-radius: 16px;
-            box-shadow: 4px 4px 0px {INK};
-            padding: 6px 8px 2px 8px;
-            animation: popIn 0.5s ease;
-        }}
-
-        /* Dataframes */
-        div[data-testid="stDataFrame"] {{
-            border: 2.5px solid {INK};
             border-radius: 14px;
-            box-shadow: 4px 4px 0px {INK};
-            overflow: hidden;
+            box-shadow: 3.5px 3.5px 0px {INK};
+            padding: 4px 6px 2px 6px;
+            animation: popIn 0.45s ease;
         }}
 
-        /* Badge helpers */
+        /* Badges */
         .badge-valid {{
             display: inline-block;
             background: #D1FAE5;
             color: #065F46;
             border: 1.5px solid {INK};
             border-radius: 999px;
-            padding: 0px 7px;
-            font-size: 0.68rem;
+            padding: 0px 6px;
+            font-size: 0.64rem;
             font-weight: 800;
         }}
         .badge-myth {{
@@ -343,8 +304,8 @@ def inject_cartoon_css() -> None:
             color: #92400E;
             border: 1.5px solid {INK};
             border-radius: 999px;
-            padding: 0px 7px;
-            font-size: 0.68rem;
+            padding: 0px 6px;
+            font-size: 0.64rem;
             font-weight: 800;
         }}
         .badge-danger {{
@@ -353,8 +314,8 @@ def inject_cartoon_css() -> None:
             color: #991B1B;
             border: 1.5px solid {INK};
             border-radius: 999px;
-            padding: 0px 7px;
-            font-size: 0.68rem;
+            padding: 0px 6px;
+            font-size: 0.64rem;
             font-weight: 800;
         }}
         </style>
@@ -363,39 +324,39 @@ def inject_cartoon_css() -> None:
     )
 
 
-def style_cartoon_fig(fig: go.Figure, title: str = "", height: int = 235) -> go.Figure:
-    """Apply consistent comic-clean styling tuned for single-page charts."""
+def style_cartoon_fig(fig: go.Figure, title: str = "", height: int = 210) -> go.Figure:
+    """Apply clean comic styling tuned for non-scrollable single-page charts."""
     fig.update_layout(
         title=dict(
             text=title,
-            font=dict(family="Fredoka, Nunito, sans-serif", size=14.5, color=INK),
+            font=dict(family="Fredoka, Nunito, sans-serif", size=13.5, color=INK),
             x=0.02,
             xanchor="left",
             y=0.96,
         ),
         height=height,
         paper_bgcolor="rgba(255,255,255,0)",
-        plot_bgcolor="rgba(248, 250, 252, 0.7)",
-        font=dict(family="Nunito, sans-serif", size=11.5, color=INK),
-        margin=dict(l=14, r=14, t=38, b=18),
+        plot_bgcolor="rgba(248, 250, 252, 0.65)",
+        font=dict(family="Nunito, sans-serif", size=11, color=INK),
+        margin=dict(l=12, r=12, t=34, b=14),
         hoverlabel=dict(
             bgcolor="#FFFFFF",
             bordercolor=INK,
-            font=dict(family="Nunito, sans-serif", size=12, color=INK),
+            font=dict(family="Nunito, sans-serif", size=11.5, color=INK),
         ),
-        transition=dict(duration=450, easing="cubic-in-out"),
+        transition=dict(duration=400, easing="cubic-in-out"),
     )
     fig.update_xaxes(
         showgrid=False,
         linecolor=INK,
-        linewidth=1.8,
-        tickfont=dict(family="Nunito, sans-serif", size=11, color=INK),
+        linewidth=1.6,
+        tickfont=dict(family="Nunito, sans-serif", size=10.5, color=INK),
     )
     fig.update_yaxes(
         gridcolor="#E2E8F0",
         gridwidth=1,
         linecolor=INK,
-        linewidth=1.8,
-        tickfont=dict(family="Nunito, sans-serif", size=11, color=INK),
+        linewidth=1.6,
+        tickfont=dict(family="Nunito, sans-serif", size=10.5, color=INK),
     )
     return fig
