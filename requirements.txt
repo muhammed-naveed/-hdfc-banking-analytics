@@ -1,9 +1,13 @@
 # Core analytics libraries verified in the preparation environment
-pandas==3.0.2
-numpy==2.4.4
-scipy==1.17.1
-matplotlib==3.10.8
-scikit-learn==1.9.1
+pandas>=2.2,<4
+numpy>=1.26,<3
+scipy>=1.14,<2
+matplotlib>=3.9,<4
+scikit-learn>=1.5,<2
+
+# Streamlit Retention Dashboard
+streamlit>=1.50,<2
+plotly>=5.24,<8
 
 # Install when using notebook and MySQL workflows
 jupyter>=1.1,<2
