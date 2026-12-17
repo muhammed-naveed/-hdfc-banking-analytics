@@ -18,7 +18,7 @@ LEFT JOIN (SELECT customer_id,               -- roll up FIRST
   ON a.customer_id = c.customer_id;          -- one to one
 SELECT c.customer_id, c.avg_monthly_balance_inr,  -- the stated figure
   a.account_id, a.balance_inr                     -- each account
-FROM customers c JOIN accounts a                  -- the customer
+FROM hdfc_raw.customers c JOIN hdfc_raw.accounts a                  -- the customer
   ON a.customer_id = c.customer_id                -- and the accounts
 WHERE c.customer_id = 3;                          -- one customer
 SELECT COUNT(*) AS rows_,                         -- all customers
